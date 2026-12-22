@@ -293,6 +293,7 @@ export default function QuotationForm({
           </label>
           <input
             name="full_name"
+            autoComplete="name"
             value={form.full_name}
             onChange={handleChange}
             placeholder={labels.fullNamePlaceholder}
@@ -327,6 +328,9 @@ export default function QuotationForm({
           </label>
           <input
             name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
             value={form.phone}
             onChange={handleChange}
             placeholder={labels.phonePlaceholder}
@@ -346,6 +350,8 @@ export default function QuotationForm({
           <input
             name="email"
             type="email"
+            inputMode="email"
+            autoComplete="email"
             value={form.email}
             onChange={handleChange}
             placeholder={labels.emailPlaceholder}

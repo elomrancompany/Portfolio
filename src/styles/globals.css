@@ -61,6 +61,7 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     color-scheme: dark;
+    overflow-x: clip;
   }
 
   body {
@@ -68,7 +69,7 @@
     background: var(--navy);
     color: var(--cream);
     line-height: 1.7;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   html[dir="rtl"] body {
@@ -645,7 +646,7 @@
     border-radius: 12px;
     color: var(--white);
     font-family: var(--font-primary);
-    font-size: 0.95rem;
+    font-size: 1rem;
     transition: all 0.3s var(--transition-smooth);
     outline: none;
   }
@@ -972,26 +973,24 @@ footer button:hover {
    PREMIUM TIER 1 ENHANCEMENTS — El Omran 2025
    ══════════════════════════════════════════════ */
 
-/* ─── Site-wide fixed construction background ─── */
+/* ─── Site-wide smooth GPU-friendly backdrop (prevents iOS Safari fixed-bg stutter) ─── */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: url('/images/projects/concrete-night.png');
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
+  background: radial-gradient(circle at 80% 10%, rgba(196, 154, 90, 0.06) 0%, transparent 45%),
+              radial-gradient(circle at 15% 85%, rgba(26, 58, 92, 0.35) 0%, transparent 50%),
+              #0D1B2A;
   z-index: -10;
-  transform: scale(1.04);
+  pointer-events: none;
 }
 
-/* Dark overlay on body for all sections outside hero */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: rgba(13, 27, 42, 0.93);
-  z-index: -9;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Hero section overrides — it manages its own background */

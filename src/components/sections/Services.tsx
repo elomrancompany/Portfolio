@@ -66,16 +66,16 @@ export default function Services({
               >
                 <Link
                   href={href}
-                  className="service-card relative overflow-hidden rounded-2xl group border border-gold/15 shadow-xl w-full flex flex-col justify-end transition-all duration-500 hover:border-gold/50 min-h-[300px] h-full"
+                  className="service-card relative overflow-hidden rounded-2xl group border border-gold/15 shadow-xl w-full flex flex-col justify-end transition-all duration-500 hover:border-gold/50 min-h-[260px] sm:min-h-[300px] h-full"
                 >
                   <div
                     className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                     style={{
                       backgroundImage: `url('${service.image_url}')`,
-                      filter: "brightness(0.45)",
+                      filter: "brightness(0.58)",
                     }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/75 to-navy/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-navy/15" />
                   <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold/70 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-center" />
 
                   <div

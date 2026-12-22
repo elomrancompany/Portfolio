@@ -5,19 +5,27 @@ import About from "@/components/sections/About";
 import Numbers from "@/components/sections/Numbers";
 import Services from "@/components/sections/Services";
 import Projects from "@/components/sections/Projects";
+import FieldGallery from "@/components/sections/FieldGallery";
 import WhyUs from "@/components/sections/WhyUs";
 import Process from "@/components/sections/Process";
 import Quality from "@/components/sections/Quality";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
-import type { Locale, ProjectItem, ServiceItem, SiteSettings } from "@/lib/types";
+import type {
+  Locale,
+  ProjectItem,
+  ProjectMediaItem,
+  ServiceItem,
+  SiteSettings,
+} from "@/lib/types";
 
 interface HomePageViewProps {
   locale: Locale;
   settings: SiteSettings;
   services: ServiceItem[];
   projects: ProjectItem[];
+  media: ProjectMediaItem[];
 }
 
 export default function HomePageView({
@@ -25,6 +33,7 @@ export default function HomePageView({
   settings,
   services,
   projects,
+  media,
 }: HomePageViewProps) {
   return (
     <main>
@@ -35,6 +44,7 @@ export default function HomePageView({
       <Numbers locale={locale} />
       <Services locale={locale} services={services} />
       <Projects locale={locale} projects={projects} />
+      <FieldGallery locale={locale} media={media} />
       <WhyUs locale={locale} />
       <Process locale={locale} />
       <Quality locale={locale} />

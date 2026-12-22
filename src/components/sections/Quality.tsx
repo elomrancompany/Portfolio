@@ -64,7 +64,7 @@ export default function Quality({ locale = "ar" }: { locale?: Locale }) {
         <ScrollReveal direction="up" className="relative">
           <div className="relative rounded-2xl overflow-hidden aspect-square group border border-gold/15 shadow-2xl">
             <Image
-              src="/images/projects/pipe-crane.jpg"
+              src="/images/projects/footing-formwork.jpg"
               alt={
                 locale === "en"
                   ? "EL OMRAN Site Quality and HSE Safety Standards"
@@ -72,7 +72,7 @@ export default function Quality({ locale = "ar" }: { locale?: Locale }) {
               }
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover brightness-[0.65] transition-transform duration-700 group-hover:scale-105"
+              className="object-cover brightness-[0.78] transition-transform duration-700 group-hover:scale-105"
             />
 
             {/* Verified HSE Active Badge (Fixes 0% bug — Task 18) */}

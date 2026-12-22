@@ -1,13 +1,14 @@
 import HomePageView from "@/components/views/HomePageView";
-import { getProjects, getServices, getSiteSettings } from "@/lib/cms";
+import { getAllMedia, getProjects, getServices, getSiteSettings } from "@/lib/cms";
 
 export const revalidate = 60;
 
 export default async function ArabicHomePage() {
-  const [settings, services, projects] = await Promise.all([
+  const [settings, services, projects, media] = await Promise.all([
     getSiteSettings(),
     getServices(false),
     getProjects(false),
+    getAllMedia(false),
   ]);
 
   return (
@@ -16,6 +17,7 @@ export default async function ArabicHomePage() {
       settings={settings}
       services={services}
       projects={projects}
+      media={media}
     />
   );
 }

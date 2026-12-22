@@ -36,7 +36,7 @@ export default function WhatsAppFloat({
           href={`https://wa.me/${whatsapp}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="whatsapp-float fixed bottom-6 left-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform"
+          className="whatsapp-float fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-4 sm:left-6 z-40 w-13 h-13 sm:w-14 sm:h-14 p-3 bg-[#25D366] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(37,211,102,0.45)] hover:scale-110 transition-transform"
           aria-label="WhatsApp"
         >
           <svg viewBox="0 0 24 24" className="w-7 h-7 fill-white">

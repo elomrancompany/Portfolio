@@ -1,11 +1,34 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { DEFAULT_SITE_SETTINGS, QUALITATIVE_PILLARS } from "@/lib/data";
 import { UI_COPY } from "@/lib/i18n";
 import type { Locale, SiteSettings } from "@/lib/types";
+
+const HERO_SLIDES = [
+  {
+    src: "/images/projects/night-dual-pumps.jpg",
+    label_ar: "صب الخرسانة المسلحة بمضختين ليلاً",
+    label_en: "Nighttime Dual-Pump Concrete Casting",
+  },
+  {
+    src: "/images/projects/deep-foundation-rebar.jpg",
+    label_ar: "أعمال الحفر العميق وحديد التسليح",
+    label_en: "Deep Foundation Excavation & Rebar",
+  },
+  {
+    src: "/images/projects/structural-crane-frame.jpg",
+    label_ar: "الهياكل الخرسانية متعددة الطوابق",
+    label_en: "Multi-Story Structural Frame Works",
+  },
+  {
+    src: "/images/projects/footing-formwork.jpg",
+    label_ar: "أعمال الشدات والنجارة والمساحة",
+    label_en: "Precision Formwork & Site Surveying",
+  },
+];
 
 const PillarIcon = ({
   icon,
@@ -51,38 +74,57 @@ export default function Hero({
   settings?: SiteSettings;
 }) {
   const heroRef = useRef<HTMLElement>(null);
+  const [slideIdx, setSlideIdx] = useState(0);
   const copy = UI_COPY[locale];
 
   const { scrollY } = useScroll();
-  const bgY = useTransform(scrollY, [0, 600], [0, 70]);
-  const overlayOpacity = useTransform(scrollY, [0, 400], [0.84, 0.95]);
+  const bgY = useTransform(scrollY, [0, 600], [0, 60]);
+  const overlayOpacity = useTransform(scrollY, [0, 400], [0.82, 0.94]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, []);
 
   const quoteHref = locale === "en" ? "/en/quote" : "/quote";
-  const zomraHref = locale === "en" ? "/en/projects/zomra-east" : "/projects/zomra-east";
+  const zomraHref =
+    locale === "en" ? "/en/projects/zomra-east" : "/projects/zomra-east";
 
   return (
     <section
       id="hero"
       ref={heroRef}
-      className="relative w-full min-h-screen flex items-center overflow-hidden"
+      className="relative w-full min-h-[100svh] flex items-center overflow-hidden"
     >
-      {/* Background image */}
+      {/* Crossfading Field Photography Backdrop */}
       <motion.div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('/images/projects/concrete-night.png')`,
-          y: bgY,
-          scale: 1.06,
-        }}
-      />
+        className="absolute inset-0 z-0"
+        style={{ y: bgY, scale: 1.05 }}
+      >
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={HERO_SLIDES[slideIdx].src}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.1, ease: "easeInOut" }}
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: `url('${HERO_SLIDES[slideIdx].src}')`,
+            }}
+          />
+        </AnimatePresence>
+      </motion.div>
 
-      {/* Dark overlay */}
+      {/* Brand Navy Gradient Overlay */}
       <motion.div
         className="absolute inset-0 z-[1]"
         style={{
           opacity: overlayOpacity,
           background:
-            "linear-gradient(135deg, rgba(13,27,42,0.94) 0%, rgba(13,27,42,0.82) 55%, rgba(13,27,42,0.72) 100%)",
+            "linear-gradient(135deg, rgba(13,27,42,0.92) 0%, rgba(13,27,42,0.78) 55%, rgba(13,27,42,0.68) 100%)",
         }}
       />
 
@@ -98,31 +140,33 @@ export default function Hero({
         }}
       />
 
-      <div className="container-custom relative z-10 w-full flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12 pt-28 pb-20 lg:py-0 min-h-screen">
+      <div className="container-custom relative z-10 w-full flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 pt-24 pb-16 lg:py-24">
         {/* Brand Copy */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className={`flex flex-col max-w-2xl w-full ${
             locale === "en" ? "text-left" : "text-right"
           }`}
         >
           {/* Badge */}
-          <div className="inline-flex items-center gap-2.5 mb-6">
+          <div className="inline-flex items-center gap-2.5 mb-5">
             <span
-              className="flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider text-gold border border-gold/30"
+              className="flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider text-gold border border-gold/30"
               style={{
-                background: "rgba(196,154,90,0.08)",
+                background: "rgba(196,154,90,0.10)",
                 backdropFilter: "blur(12px)",
               }}
             >
-              <span className="pulse-dot w-2 h-2 bg-gold rounded-full" />
-              {copy.heroBadge} {settings.established}
+              <span className="pulse-dot w-2 h-2 bg-gold rounded-full flex-shrink-0" />
+              <span>
+                {copy.heroBadge} {settings.established}
+              </span>
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.12] text-white mb-5">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.15] text-white mb-4 sm:mb-5">
             <span className="block">{copy.heroTitle1}</span>
             <span className="block text-gradient-gold font-extrabold">
               {copy.heroTitle2}
@@ -130,30 +174,33 @@ export default function Hero({
             <span className="block">{copy.heroTitle3}</span>
           </h1>
 
-          <p className="text-base sm:text-xl text-cream/80 leading-relaxed mb-8 max-w-xl">
+          <p className="text-sm sm:text-lg lg:text-xl text-cream/85 leading-relaxed mb-7 max-w-xl">
             {copy.heroSubtitle}
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link href={zomraHref} className="btn-gold text-[15px] justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+            <Link
+              href={zomraHref}
+              className="btn-gold text-sm sm:text-[15px] min-h-[46px] justify-center"
+            >
               {locale === "en" ? "Zomra East Project" : "مشروع Zomra East"}
             </Link>
             <Link
               href={quoteHref}
-              className="btn-outline text-[15px] justify-center"
+              className="btn-outline text-sm sm:text-[15px] min-h-[46px] justify-center"
               style={{
-                color: "rgba(230,232,236,0.92)",
-                borderColor: "rgba(230,232,236,0.28)",
+                color: "rgba(230,232,236,0.95)",
+                borderColor: "rgba(230,232,236,0.32)",
               }}
             >
               {copy.heroCtaQuote}
             </Link>
           </div>
 
-          {/* Verified Partner Strip */}
-          <div className="flex items-center gap-4 mt-8 pt-6 border-t border-gold/15">
-            <p className="text-xs sm:text-sm text-cream/70 font-medium">
+          {/* Slide switcher & verified partner strip */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-7 pt-5 border-t border-gold/15">
+            <p className="text-xs sm:text-sm text-cream/75 font-medium">
               {copy.heroTrustPrefix}{" "}
               <span className="text-gold font-bold">
                 {locale === "en" ? "Concord" : "كونكورد"}
@@ -164,48 +211,65 @@ export default function Hero({
               </span>{" "}
               {copy.heroTrustSuffix}
             </p>
+
+            {/* Site photo indicator dots */}
+            <div className="flex items-center gap-2 flex-shrink-0">
+              {HERO_SLIDES.map((s, idx) => (
+                <button
+                  key={s.src}
+                  type="button"
+                  onClick={() => setSlideIdx(idx)}
+                  aria-label={locale === "en" ? s.label_en : s.label_ar}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    idx === slideIdx
+                      ? "w-7 bg-gold"
+                      : "w-2 bg-cream/35 hover:bg-gold/60"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </motion.div>
 
-        {/* Right/Left: Verified Qualitative Pillars (Replaces zero-bug counters — Task 18) */}
+        {/* Verified Qualitative Pillars */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full lg:w-[360px] flex flex-col gap-3.5"
+          transition={{ delay: 0.15, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full lg:w-[370px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3"
         >
           {QUALITATIVE_PILLARS.map((pillar) => (
             <div
               key={pillar.key}
-              className="group relative flex items-center gap-4 px-5 py-4 rounded-2xl border border-gold/20 hover:border-gold/45 transition-all duration-300 overflow-hidden"
+              className="group relative flex items-center gap-3.5 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl border border-gold/20 hover:border-gold/45 transition-all duration-300 overflow-hidden"
               style={{
-                background: "rgba(13,27,42,0.72)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
-                boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+                background: "rgba(13,27,42,0.78)",
+                backdropFilter: "blur(18px)",
+                WebkitBackdropFilter: "blur(18px)",
+                boxShadow: "0 8px 28px rgba(0,0,0,0.28)",
               }}
             >
               <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
                 style={{ background: "rgba(196,154,90,0.14)" }}
               >
                 <PillarIcon icon={pillar.icon} />
               </div>
 
               <div
-                className={`flex flex-col flex-1 ${
+                className={`flex flex-col flex-1 min-w-0 ${
                   locale === "en" ? "text-left" : "text-right"
                 }`}
               >
-                <span className="text-sm font-bold text-white leading-snug">
+                <span className="text-xs sm:text-sm font-bold text-white leading-snug">
                   {locale === "en" ? pillar.title_en : pillar.title_ar}
                 </span>
-                <span className="text-xs text-cream/65 mt-0.5 leading-snug">
+                <span className="text-[11px] sm:text-xs text-cream/65 mt-0.5 leading-snug line-clamp-2">
                   {locale === "en" ? pillar.sub_en : pillar.sub_ar}
                 </span>
               </div>
 
-              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-gold/15 text-gold border border-gold/30 whitespace-nowrap">
+              <span className="hidden sm:inline-block text-[10px] font-bold px-2.5 py-1 rounded-full bg-gold/15 text-gold border border-gold/30 whitespace-nowrap">
                 {locale === "en" ? pillar.badge_en : pillar.badge_ar}
               </span>
             </div>

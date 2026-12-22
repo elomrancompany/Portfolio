@@ -391,6 +391,11 @@ ${description}
             </label>
             <div className="grid grid-cols-4 gap-2 max-h-40 overflow-y-auto">
               {[
+                "/images/projects/structural-crane-frame.jpg",
+                "/images/projects/deep-foundation-rebar.jpg",
+                "/images/projects/night-dual-pumps.jpg",
+                "/images/projects/night-slab-pump.jpg",
+                "/images/projects/footing-formwork.jpg",
                 "/images/projects/construction-site.jpg",
                 "/images/projects/concrete-night.png",
                 "/images/projects/pipe-crane.jpg",

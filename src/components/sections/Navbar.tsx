@@ -121,7 +121,7 @@ export default function Navbar({
             <LanguageSwitcher locale={locale} />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="flex items-center justify-center p-2.5 rounded-lg text-cream hover:text-gold hover:bg-white/5 transition-all duration-300"
+              className="flex items-center justify-center p-2.5 min-w-[44px] min-h-[44px] rounded-lg text-cream hover:text-gold hover:bg-white/5 transition-all duration-300 relative z-50"
               aria-label="Toggle navigation menu"
               aria-expanded={isMobileMenuOpen}
             >
@@ -149,7 +149,7 @@ export default function Navbar({
 
       {/* Mobile Navigation Overlay */}
       <div
-        className={`fixed inset-0 top-[68px] bg-navy/98 backdrop-blur-2xl z-40 transition-all duration-300 lg:hidden ${
+        className={`fixed inset-0 pt-20 pb-[max(1.5rem,env(safe-area-inset-bottom))] bg-navy/98 backdrop-blur-2xl z-40 transition-all duration-300 lg:hidden ${
           isMobileMenuOpen
             ? "opacity-100 translate-x-0"
             : locale === "en"
