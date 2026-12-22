@@ -20,29 +20,33 @@ export default function CountUpStat({
   suffix = "",
   prefix = "",
   decimals = 0,
-  duration = 2.5,
+  duration = 2.0,
   label,
   subLabel,
   className = "",
 }: CountUpStatProps) {
   const { ref, inView } = useInView({
     triggerOnce: true,
-    threshold: 0.1,
+    threshold: 0.05,
   });
 
   return (
-    <div ref={ref} className={`stat-card flex flex-col justify-center items-center ${className}`}>
+    <div
+      ref={ref}
+      className={`stat-card flex flex-col justify-center items-center ${className}`}
+    >
       <span className="stat-value text-gradient-gold block font-bold tracking-tight">
         {prefix}
         {inView ? (
           <CountUp
+            start={end}
             end={end}
             duration={duration}
             decimals={decimals}
             separator=","
           />
         ) : (
-          "0"
+          end.toLocaleString()
         )}
         {suffix}
       </span>

@@ -69,7 +69,14 @@
     color: var(--cream);
     line-height: 1.7;
     overflow-x: hidden;
+  }
+
+  html[dir="rtl"] body {
     direction: rtl;
+  }
+
+  html[dir="ltr"] body {
+    direction: ltr;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -970,7 +977,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: url('/images/projects/concrete-night.jpg');
+  background-image: url('/images/projects/concrete-night.png');
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -1081,9 +1088,12 @@ body::after {
   box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 0 1px rgba(196,154,90,0.18);
 }
 
-/* ─── RTL-aware transition for hover offsets ─── */
+/* ─── RTL/LTR-aware transition for hover offsets ─── */
 [dir="rtl"] .quality-item:hover {
   transform: translateX(4px);
+}
+[dir="ltr"] .quality-item:hover {
+  transform: translateX(-4px);
 }
 
 /* ─── Input glow on focus ─── */

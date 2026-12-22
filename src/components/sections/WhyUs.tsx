@@ -2,10 +2,18 @@
 
 import React from "react";
 import { WHY_US } from "@/lib/data";
+import { UI_COPY } from "@/lib/i18n";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import type { Locale } from "@/lib/types";
 
-const WhyUsIcon = ({ icon, className = "w-6 h-6 text-gold" }: { icon: string; className?: string }) => {
+const WhyUsIcon = ({
+  icon,
+  className = "w-6 h-6 text-gold",
+}: {
+  icon: string;
+  className?: string;
+}) => {
   switch (icon) {
     case "bolt":
       return (
@@ -38,61 +46,56 @@ const WhyUsIcon = ({ icon, className = "w-6 h-6 text-gold" }: { icon: string; cl
         </svg>
       );
     case "wrench":
+    default:
       return (
         <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
           <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
       );
-    default:
-      return null;
   }
 };
 
-export default function WhyUs() {
-  return (
-    <section id="why-us" className="section-padding bg-navy relative border-t border-gold/10">
-      {/* Background radial accent glow */}
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-gold/5 rounded-full blur-[140px] pointer-events-none" />
+export default function WhyUs({ locale = "ar" }: { locale?: Locale }) {
+  const copy = UI_COPY[locale];
 
+  return (
+    <section
+      id="why-us"
+      className="section-padding bg-navy relative border-t border-gold/10"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Reusable Section Header */}
         <SectionHeader
-          label="لماذا تختارنا"
-          title="شريك موثوق يضمن نجاح مشروعك"
-          subtitle="نرتكز على قيم مؤسسية متينة وخبرات عملية كبرى تجعلنا في ريادة قطاع البناء والمقاولات."
+          label={copy.whyUsLabel}
+          title={copy.whyUsTitle}
+          subtitle={copy.whyUsSubtitle}
           align="center"
+          locale={locale}
           className="max-w-3xl"
         />
 
-        {/* Grid list of why us cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
           {WHY_US.map((item, i) => (
-            <ScrollReveal
-              key={i}
-              direction="up"
-              delay={i * 0.1}
-              className="h-full"
-            >
-              <div className="why-card group flex flex-col justify-start h-full p-8 border border-gold/15 bg-navy shadow-lg transition-all duration-300 w-full hover:-translate-y-1">
-                {/* Icon box wrapper with group-hover trigger */}
-                <div className="icon-box w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center text-gold mb-6 group-hover:bg-gold/25 group-hover:scale-105 transition-all duration-300">
+            <ScrollReveal key={i} direction="up" delay={i * 0.06} className="h-full">
+              <div
+                className={`why-card group flex flex-col justify-start h-full p-8 border border-gold/15 bg-navy shadow-lg transition-all duration-300 w-full hover:-translate-y-1 ${
+                  locale === "en" ? "text-left" : "text-right"
+                }`}
+              >
+                <div className="icon-box w-12 h-12 bg-gold/10 rounded-xl flex items-center justify-center text-gold mb-6 group-hover:bg-gold/25 transition-all duration-300">
                   <WhyUsIcon icon={item.icon} />
                 </div>
-                
-                {/* Content */}
+
                 <h3 className="text-xl font-bold text-white mb-3 group-hover:text-gold transition-colors duration-300">
-                  {item.title}
+                  {locale === "en" ? item.titleEn : item.title}
                 </h3>
                 <p className="text-sm text-cream/70 leading-relaxed">
-                  {item.desc}
+                  {locale === "en" ? item.descEn : item.desc}
                 </p>
               </div>
             </ScrollReveal>
           ))}
         </div>
-
       </div>
     </section>
   );

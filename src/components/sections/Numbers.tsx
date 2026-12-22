@@ -2,46 +2,49 @@
 
 import React from "react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import CountUpStat from "@/components/ui/CountUpStat";
-import { STATS } from "@/lib/data";
+import { QUALITATIVE_PILLARS } from "@/lib/data";
+import { UI_COPY } from "@/lib/i18n";
+import type { Locale } from "@/lib/types";
 
-export default function Numbers() {
+export default function Numbers({ locale = "ar" }: { locale?: Locale }) {
+  const copy = UI_COPY[locale];
+
   return (
-    <section id="numbers" className="section-padding bg-navy-mid/10 relative overflow-hidden border-y border-gold/10">
-      {/* Background accent glow */}
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-[100px] pointer-events-none" />
-
+    <section
+      id="pillars"
+      className="section-padding bg-navy-mid/10 relative overflow-hidden border-y border-gold/10"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <ScrollReveal direction="up" className="flex flex-col items-center">
-          <span className="section-label mb-2">إنجازاتنا بالأرقام</span>
+          <span className="section-label mb-2">{copy.pillarsLabel}</span>
           <h2 className="section-title text-white">
-            كفاءة تعكسها
-            <span className="text-gradient-gold"> الأرقام والمؤشرات</span>
+            {copy.pillarsTitle1}
+            <span className="text-gradient-gold"> {copy.pillarsTitle2}</span>
           </h2>
-          <p className="section-subtitle mt-2 text-cream/70 text-base max-w-xl">
-            نثق بقدراتنا، وتترجم أرقامنا حجم التزامنا وجودة مخرجاتنا الهندسية والإنشائية على أرض الواقع.
+          <p className="section-subtitle mt-2 text-cream/70 text-base max-w-2xl">
+            {copy.pillarsSubtitle}
           </p>
         </ScrollReveal>
 
-        {/* Counter Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mt-12 sm:mt-16">
-          {STATS.map((stat, i) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+          {QUALITATIVE_PILLARS.map((pillar, i) => (
             <ScrollReveal
-              key={i}
-              direction="scale"
-              delay={i * 0.1}
+              key={pillar.key}
+              direction="up"
+              delay={i * 0.08}
               className="h-full"
             >
-              <CountUpStat
-                end={stat.value}
-                suffix={stat.suffix}
-                prefix={stat.icon === "map" ? "" : ""}
-                decimals={0}
-                duration={2.2}
-                label={stat.label}
-                subLabel={stat.subLabel}
-                className="h-full border border-gold/15 hover:border-gold/45 shadow-deep bg-navy/85 hover:bg-navy-mid/20 transition-all duration-300 transform"
-              />
+              <div className="h-full p-6 rounded-2xl border border-gold/15 hover:border-gold/45 bg-navy/85 hover:bg-navy-mid/20 transition-all duration-300 flex flex-col items-center text-center shadow-deep">
+                <span className="inline-block text-xs font-bold text-gold bg-gold/10 border border-gold/30 px-3 py-1 rounded-full mb-4">
+                  {locale === "en" ? pillar.badge_en : pillar.badge_ar}
+                </span>
+                <h3 className="text-lg font-bold text-white mb-2">
+                  {locale === "en" ? pillar.title_en : pillar.title_ar}
+                </h3>
+                <p className="text-xs sm:text-sm text-cream/65 leading-relaxed">
+                  {locale === "en" ? pillar.sub_en : pillar.sub_ar}
+                </p>
+              </div>
             </ScrollReveal>
           ))}
         </div>

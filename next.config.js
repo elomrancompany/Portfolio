@@ -27,27 +27,15 @@ const nextConfig = {
   },
 
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
 
   eslint: {
-    ignoreDuringBuilds: true,
+    ignoreDuringBuilds: false,
   },
 
   compress: true,
   productionBrowserSourceMaps: false,
-
-  // Rewrites for /en/* → / routing (pairs with vercel.json)
-  async rewrites() {
-    return {
-      beforeFiles: [
-        { source: "/en", destination: "/" },
-        { source: "/en/:path*", destination: "/:path*" },
-      ],
-      afterFiles: [],
-      fallback: [],
-    };
-  },
 
   async redirects() {
     return [

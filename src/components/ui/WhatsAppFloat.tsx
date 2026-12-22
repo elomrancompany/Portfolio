@@ -3,7 +3,11 @@ import { useEffect, useState } from "react";
 import { SITE } from "@/lib/data";
 import { motion, AnimatePresence } from "framer-motion";
 
-export default function WhatsAppFloat() {
+export default function WhatsAppFloat({
+  whatsapp = SITE.whatsapp,
+}: {
+  whatsapp?: string;
+}) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -16,7 +20,7 @@ export default function WhatsAppFloat() {
     };
 
     window.addEventListener("scroll", toggleVisibility);
-    toggleVisibility(); // Initial check
+    toggleVisibility();
 
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
@@ -29,10 +33,10 @@ export default function WhatsAppFloat() {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0, opacity: 0 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          href={`https://wa.me/${SITE.whatsapp}`}
+          href={`https://wa.me/${whatsapp}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="whatsapp-float fixed bottom-7 left-7 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform"
+          className="whatsapp-float fixed bottom-6 left-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform"
           aria-label="WhatsApp"
         >
           <svg viewBox="0 0 24 24" className="w-7 h-7 fill-white">
